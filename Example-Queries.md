@@ -13,7 +13,7 @@ query = {
       }
    }
 }
-
+```
 
 ## The same, but only if one of several phrases is occuring in the eadline:
 
@@ -40,5 +40,4 @@ q = {"query": {
 g = myinca.database.document_generator(q)
 
 first = next(g)
-
 ``` 
