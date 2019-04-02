@@ -7,7 +7,7 @@
 query = {
     "query": {
      "bool": {
-        "filter": [ {'bool': {'should': [{ "match": { "doctype.keyword": d}} for d in listofdoctypes]}},
+        "filter": [ {'bool': {'should': [{ "match": { "doctype": d}} for d in listofdoctypes]}},
       { "range": { "publication_date": { "gte": fromdate, "lt":todate }}}
            ]
       }
@@ -32,7 +32,7 @@ q = {"query": {
               "fields" : ["title", "title_rss"],
               "query" : '"Europese Commissie" OR "Europese Centrale Bank"',
               "use_dis_max" : 'true'}}],
-        "filter": [ {'bool': {'should': [{ "match": { "doctype.keyword": d}} for d in listofdoctypes]}},
+        "filter": [ {'bool': {'should': [{ "match": { "doctype": d}} for d in listofdoctypes]}},
       { "range": { "publication_date": { "gte": fromdate, "lt":todate }}}]}
         }}
 
@@ -54,7 +54,6 @@ listofdoctypes = ['nu','nrc (www)','volkskrant (www)', 'telegraaf (www)', 'ad (w
 
 
 exportfields = ['title','title_rss','doctype', 'publication_date', 'byline', 'teaser_rss', 'url',  'text']
-exportfields = ["_source."+e for e in exportfields]
 
 # simpele variant
 querystring = '"Europese Raad" OR "Europese Commissie" OR "Europese Centrale Bank" OR "ECB" OR "Europese Parlement" OR "Europaparlement" OR "EU" OR "Europese Unie" OR "Europese Commissie" OR "Eurozone" OR "Eurogroep"'
